@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日のミッションガチャ</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+
+    <div th:replace="~{fragments/nav :: nav('gacha')}"></div>
+
+    <section class="card gacha-card">
+        <div class="hero-icon" id="machine">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" width="52" height="52">
+                <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.3a1.7 1.7 0 0 0 0 3.4V14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.3a1.7 1.7 0 0 0 0-3.4V8Z"/>
+                <path d="M9 6.5v9" stroke-dasharray="2 2.4"/>
+            </svg>
+        </div>
+        <p class="gacha-intro">ボタンを押すと、登録したタスクの中からランダムに今日のミッションが1つ選ばれます。</p>
+        <form th:action="@{/}" method="post" class="gacha-form" id="gachaForm">
+            <label>カテゴリで絞り込む（任意）
+                <select name="category">
+                    <option value="">すべてのカテゴリ</option>
+                    <option th:each="c : ${categories}"
+                            th:value="${c}"
+                            th:text="${c}"
+                            th:selected="${c == selectedCategory}"></option>
+                </select>
+            </label>
+            <button type="submit" class="btn btn-gacha" id="gachaBtn">ガチャを引く</button>
+        </form>
+    </section>
+
+    <section class="card result-card" th:if="${result != null}">
+        <p class="result-label">今日のミッションは</p>
+        <h2 class="result-name" th:text="${result.taskName}"></h2>
+        <span class="result-category"
+              th:if="${result.category != null and !result.category.isEmpty()}"
+              th:text="${result.category}"></span>
+        <p class="result-desc"
+           th:if="${result.description != null and !result.description.isEmpty()}"
+           th:text="${result.description}"></p>
+    </section>
+
+    <section class="card" th:if="${attempted != null and attempted and result == null}">
+        <p class="empty-msg">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="30" height="30">
+                <path d="M3.5 9 5.8 4h12.4l2.3 5"/>
+                <path d="M3.5 9h17v8.5a2 2 0 0 1-2 2H5.5a2 2 0 0 1-2-2V9Z"/>
+                <path d="M9.5 13h5"/>
+            </svg>
+            <span>登録されているタスクがありません。<br>まずは登録画面からタスクを登録してください。</span>
+        </p>
+    </section>
+
+</div>
+
+<script th:inline="javascript">
+    document.addEventListener('DOMContentLoaded', function () {
+        var form = document.getElementById('gachaForm');
+        var btn = document.getElementById('gachaBtn');
+        var machine = document.getElementById('machine');
+        if (!form || !btn) return;
+
+        form.addEventListener('submit', function (e) {
+            if (form.dataset.submitting === 'true') {
+                return;
+            }
+            e.preventDefault();
+            form.dataset.submitting = 'true';
+            btn.classList.add('spinning');
+            btn.disabled = true;
+            if (machine) machine.classList.add('spinning');
+            window.setTimeout(function () {
+                form.submit();
+            }, 600);
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<body>
+<header class="app-header" th:fragment="nav(active)">
+    <div class="brand">
+        <span class="brand-mark">今日の</span>
+        <h1>ミッションガチャ</h1>
+    </div>
+    <nav class="tab-nav">
+        <a href="/" class="tab" th:classappend="${active == 'gacha'} ? ' active' : ''">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="19" height="19">
+                <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a1.5 1.5 0 0 0 0 3v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a1.5 1.5 0 0 0 0-3V8Z"/>
+                <path d="M9 6.5v11" stroke-dasharray="2 2.4"/>
+            </svg>
+            <span class="tab-label">ガチャ</span>
+        </a>
+        <a href="/list" class="tab" th:classappend="${active == 'list'} ? ' active' : ''">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="19" height="19">
+                <path d="M8.5 6h12"/>
+                <path d="M8.5 12h12"/>
+                <path d="M8.5 18h12"/>
+                <path d="M3.5 6h.01"/>
+                <path d="M3.5 12h.01"/>
+                <path d="M3.5 18h.01"/>
+            </svg>
+            <span class="tab-label">一覧</span>
+        </a>
+        <a href="/tasks/new" class="tab" th:classappend="${active == 'register'} ? ' active' : ''">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="19" height="19">
+                <circle cx="12" cy="12" r="8.5"/>
+                <path d="M12 8v8M8 12h8"/>
+            </svg>
+            <span class="tab-label">登録</span>
+        </a>
+        <a href="/search" class="tab" th:classappend="${active == 'search'} ? ' active' : ''">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="19" height="19">
+                <circle cx="10.5" cy="10.5" r="6.5"/>
+                <path d="m20 20-4.3-4.3"/>
+            </svg>
+            <span class="tab-label">検索</span>
+        </a>
+    </nav>
+</header>
+</body>
+</html>

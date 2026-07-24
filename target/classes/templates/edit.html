@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>タスクを編集</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+
+    <div th:replace="~{fragments/nav :: nav('list')}"></div>
+
+    <section class="card">
+        <h2>タスクを編集</h2>
+        <form th:action="@{/tasks/{id}/edit(id=${task.id})}" th:object="${task}" method="post" class="task-form">
+            <label>タスク名
+                <input type="text" th:field="*{taskName}" required maxlength="100">
+            </label>
+            <label>カテゴリ
+                <input type="text" th:field="*{category}" maxlength="50">
+            </label>
+            <label>説明
+                <textarea th:field="*{description}" maxlength="1000"></textarea>
+            </label>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">更新する</button>
+                <a href="/list" class="btn btn-secondary">キャンセル</a>
+            </div>
+        </form>
+    </section>
+
+</div>
+</body>
+</html>

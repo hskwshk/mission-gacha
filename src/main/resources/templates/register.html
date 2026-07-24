@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日のミッションガチャ - タスク登録</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+
+    <div th:replace="~{fragments/nav :: nav('register')}"></div>
+
+    <section class="card">
+        <h2>タスクを登録</h2>
+        <form th:action="@{/tasks}" th:object="${newTask}" method="post" class="task-form">
+            <label>タスク名
+                <input type="text" th:field="*{taskName}" placeholder="例: Javaを30分勉強" required maxlength="100">
+            </label>
+            <label>カテゴリ
+                <input type="text" th:field="*{category}" placeholder="例: 勉強・運動・趣味" maxlength="50">
+            </label>
+            <label>説明
+                <textarea th:field="*{description}" placeholder="タスクの詳細" maxlength="1000"></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">登録する</button>
+        </form>
+    </section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日のミッションガチャ - 検索</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+
+    <div th:replace="~{fragments/nav :: nav('search')}"></div>
+
+    <section class="card">
+        <h2>検索・絞り込み</h2>
+        <form th:action="@{/search}" method="get" class="search-form">
+            <input type="hidden" name="submitted" value="true">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="タスク名で検索">
+            <select name="category">
+                <option value="">すべてのカテゴリ</option>
+                <option th:each="c : ${categories}"
+                        th:value="${c}"
+                        th:text="${c}"
+                        th:selected="${c == selectedCategory}"></option>
+            </select>
+            <button type="submit" class="btn btn-secondary">検索する</button>
+        </form>
+    </section>
+
+    <section class="card" th:if="${searched}">
+        <h2>検索結果（<span th:text="${#lists.size(tasks)}"></span>件）</h2>
+        <div th:replace="~{fragments/tasks :: taskList(${tasks})}"></div>
+    </section>
+
+</div>
+</body>
+</html>
