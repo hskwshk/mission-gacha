@@ -1,0 +1,12 @@
+target/
+data/
+.git/
+.gitignore
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+README.md

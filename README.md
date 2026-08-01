@@ -77,12 +77,48 @@ http://localhost:8080
 - カードは装飾を抑えたベタ塗り＋細い枠線で構成し、ガチャ結果カードだけ左端にアクセントラインを添えて視認性を出しています
 - ガチャボタンを押すとチケット風アイコンが軽く揺れてから結果が表示される、控えめな演出
 
-## データの保存場所
+## データの保存場所（ローカル実行時）
 
 H2 のデータファイルはプロジェクト直下の `data/` フォルダに作成されます
 （`.gitignore` で除外済みです）。中身を直接見たい場合は起動中に
 `http://localhost:8080/h2-console` から確認できます
 （JDBC URL: `jdbc:h2:file:./data/missiongacha`）。
+
+## Render + Neon へのデプロイ
+
+このプロジェクトには Docker マルチステージビルド用の `Dockerfile` が含まれています。
+Render は Java をネイティブ対応していないため、**Language は「Docker」を選択**してください。
+
+### 事前準備（Neon）
+
+1. [Neon](https://neon.tech) で新しいプロジェクト（PostgreSQL）を作成
+2. ダッシュボードの Connection Details から接続文字列を取得
+   （例: `postgresql://user:password@ep-xxxx.neon.tech/dbname?sslmode=require`）
+
+### Render 側の設定
+
+| 項目 | 設定内容 |
+|---|---|
+| **Language** | `Docker` |
+| **Root Directory** | 空欄（リポジトリ直下に `Dockerfile` がある構成のため） |
+| **Environment Variables** | 下記を設定 |
+| **Advanced → Health Check Path** | `/`（任意だが推奨） |
+
+**Environment Variables に設定する項目：**
+
+| Key | Value |
+|---|---|
+| `SPRING_DATASOURCE_URL` | `jdbc:postgresql://<Neonのホスト>/<dbname>?sslmode=require`（先頭は `jdbc:` を忘れずに） |
+| `SPRING_DATASOURCE_USERNAME` | Neonのユーザー名 |
+| `SPRING_DATASOURCE_PASSWORD` | Neonのパスワード |
+| `SPRING_JPA_HIBERNATE_DDL_AUTO` | `update`（初回起動時にテーブルを自動作成） |
+| `SPRING_H2_CONSOLE_ENABLED` | `false`（本番では H2 コンソールを無効化） |
+
+`PORT` は Render が自動的に注入するため、こちらで設定する必要はありません
+（`application.properties` 側で `${PORT:8080}` を参照する形にしてあります）。
+
+環境変数を何も設定しない場合はローカルの H2 データベースにフォールバックする
+ようになっているので、ローカル開発とデプロイ用の設定ファイルを分ける必要はありません。
 
 ## 今後の拡張候補（未実装）
 
